@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RB 92 Administraties | Boekhouder in Den Haag</title>
+  <meta name="description" content="RB 92 Administraties in Den Haag helpt met boekhouding, belastingaangiften, loonadministratie en financieel overzicht. Neem direct contact op.">
+  <meta name="theme-color" content="#123c39">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="RB 92 Administraties | Boekhouder in Den Haag">
+  <meta property="og:description" content="Rust in je administratie en duidelijkheid over je cijfers. Neem contact op met RB 92 Administraties in Den Haag.">
+  <meta property="og:image" content="./assets/images/administratie.webp">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    :root{
+      --ink:#14211f;
+      --muted:#5d6b68;
+      --paper:#f5f4ef;
+      --white:#fff;
+      --green:#123c39;
+      --green-2:#1d5550;
+      --mint:#d9e4df;
+      --sand:#d8b87c;
+      --line:rgba(20,33,31,.13);
+      --shadow:0 22px 60px rgba(15,44,41,.13);
+      --radius:26px;
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+    body.menu-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .wrap{width:min(100% - 36px,1180px);margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2)}
+    .eyebrow::before{content:"";width:24px;height:2px;background:var(--sand);border-radius:999px}
+    .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:0 20px;font-size:.93rem;font-weight:750;border:1px solid transparent;transition:.2s ease}
+    .btn svg{width:18px;height:18px;flex:0 0 auto}
+    .btn-primary{background:var(--green);color:#fff;box-shadow:0 12px 26px rgba(18,60,57,.18)}
+    .btn-primary:hover{background:var(--green-2);transform:translateY(-1px)}
+    .btn-light{background:#fff;border-color:var(--line);color:var(--ink)}
+    .btn-light:hover{border-color:rgba(18,60,57,.38);transform:translateY(-1px)}
+    .btn-ghost{padding-inline:0;min-height:auto;border:0;color:var(--green);font-weight:800}
+
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(245,244,239,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(20,33,31,.08)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{width:43px;height:43px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.02rem;letter-spacing:-.03em}
+    .brand-copy{display:flex;flex-direction:column;line-height:1.08}
+    .brand-copy strong{font-family:var(--serif);font-size:1.15rem;letter-spacing:-.02em}
+    .brand-copy span{font-size:.61rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:4px}
+    .desktop-nav,.header-actions{display:none}
+    .menu-toggle{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--ink)}
+    .menu-toggle svg{width:22px;height:22px}
+    .mobile-menu{position:fixed;inset:73px 0 0;background:var(--paper);padding:28px 18px 120px;z-index:45;transform:translateX(102%);transition:transform .25s ease}
+    .mobile-menu.open{transform:translateX(0)}
+    .mobile-menu nav{display:grid;gap:9px}
+    .mobile-menu a{padding:15px 6px;font-size:1.22rem;font-family:var(--serif);border-bottom:1px solid var(--line)}
+    .mobile-menu .mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+
+    .hero{padding:54px 0 0}
+    .hero-grid{display:grid;gap:28px;position:relative;z-index:3}
+    .hero-copy{padding:0 2px}
+    .hero h1{font-family:var(--serif);font-size:clamp(2.75rem,12vw,5.7rem);line-height:.98;letter-spacing:-.055em;margin:19px 0 22px;max-width:860px;font-weight:500}
+    .hero h1 em{font-weight:400;color:var(--green-2)}
+    .hero-intro{font-size:1.02rem;color:var(--muted);max-width:610px;margin:0 0 25px}
+    .hero-links{display:flex;flex-wrap:wrap;gap:10px}
+    .hero-note{display:flex;align-items:center;gap:9px;margin-top:22px;color:var(--muted);font-size:.86rem}
+    .hero-note svg{width:18px;height:18px;color:var(--sand)}
+    .lead-card{background:#fff;border:1px solid rgba(18,60,57,.1);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .lead-card h2{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.08;letter-spacing:-.03em;margin:0 0 8px}
+    .lead-card>p{color:var(--muted);font-size:.91rem;margin:0 0 21px}
+    .field{display:grid;gap:7px;margin-bottom:14px}
+    .field label{font-size:.78rem;font-weight:800;color:#30413e}
+    .field input,.field textarea{width:100%;border:1px solid #d9dfdc;background:#fbfcfb;border-radius:13px;color:var(--ink);outline:0;padding:13px 14px;transition:.2s ease}
+    .field textarea{min-height:104px;resize:vertical}
+    .field input:focus,.field textarea:focus{border-color:var(--green-2);box-shadow:0 0 0 3px rgba(29,85,80,.1);background:#fff}
+    .lead-card .btn{width:100%;border-radius:14px;min-height:52px}
+    .lead-contact{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:15px;font-size:.79rem;color:var(--muted)}
+    .lead-contact a{color:var(--green);font-weight:850}
+    .hero-media{margin-top:-15px;position:relative}
+    .hero-photo{height:340px;width:100%;object-fit:cover;object-position:58% 50%;border-radius:28px 28px 0 0}
+    .photo-label{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:16px;padding:13px 15px;box-shadow:0 10px 30px rgba(8,28,26,.12);max-width:250px}
+    .photo-label strong{display:block;font-family:var(--serif);font-size:1.03rem;margin-bottom:2px}
+    .photo-label span{font-size:.75rem;color:var(--muted)}
+
+    .quick-strip{background:var(--green);color:#fff}
+    .quick-grid{display:grid;grid-template-columns:1fr;gap:0}
+    .quick-item{display:flex;align-items:flex-start;gap:13px;padding:21px 0;border-bottom:1px solid rgba(255,255,255,.13)}
+    .quick-item:last-child{border-bottom:0}
+    .quick-icon{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:0 0 auto;color:#f1d49e}
+    .quick-icon svg{width:20px;height:20px}
+    .quick-item strong{display:block;font-size:.92rem;margin-bottom:3px}
+    .quick-item span{font-size:.78rem;color:rgba(255,255,255,.67)}
+
+    section{padding:78px 0}
+    .section-head{display:flex;flex-direction:column;gap:12px;margin-bottom:31px}
+    .section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.05rem,7vw,3.5rem);line-height:1.02;letter-spacing:-.045em;margin:0;max-width:650px}
+    .section-head p{margin:0;color:var(--muted);max-width:590px;font-size:.95rem}
+    .services-grid{display:grid;gap:12px}
+    .service{background:#fff;border:1px solid rgba(20,33,31,.09);border-radius:20px;padding:22px;min-height:190px;display:flex;flex-direction:column;transition:.22s ease}
+    .service:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(17,45,42,.08);border-color:rgba(18,60,57,.18)}
+    .service-icon{width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--green);margin-bottom:29px}
+    .service-icon svg{width:22px;height:22px}
+    .service h3{font-size:1.02rem;margin:0 0 7px}
+    .service p{font-size:.86rem;color:var(--muted);margin:0}
+
+    .approach{padding-top:0}
+    .approach-card{background:#e8e8e1;border-radius:30px;overflow:hidden;display:grid}
+    .approach-image{height:310px;width:100%;object-fit:cover}
+    .approach-copy{padding:32px 24px 35px}
+    .approach-copy h2{font-family:var(--serif);font-weight:500;font-size:2.35rem;line-height:1.04;letter-spacing:-.04em;margin:17px 0 17px}
+    .approach-copy>p{color:var(--muted);font-size:.92rem;margin:0 0 24px}
+    .check-list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+    .check-list li{display:grid;grid-template-columns:27px 1fr;gap:11px;align-items:start;font-size:.88rem}
+    .check-list span:first-child{width:27px;height:27px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:900}
+    .check-list strong{display:block;margin-bottom:2px}
+    .check-list small{display:block;color:var(--muted);font-size:.79rem;line-height:1.45}
+
+    .process{background:#fff}
+    .steps{display:grid;gap:12px}
+    .step{padding:24px;border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden;background:#fff}
+    .step-num{font-family:var(--serif);font-size:3rem;color:rgba(18,60,57,.12);line-height:1;position:absolute;right:18px;top:14px}
+    .step h3{font-size:1rem;margin:28px 0 7px}
+    .step p{font-size:.84rem;color:var(--muted);margin:0;max-width:270px}
+
+    .contact{padding-bottom:115px}
+    .contact-card{background:var(--green);color:#fff;border-radius:30px;overflow:hidden}
+    .contact-main{padding:34px 24px}
+    .contact-main .eyebrow{color:#f2d5a0}
+    .contact-main .eyebrow::before{background:#f2d5a0}
+    .contact-main h2{font-family:var(--serif);font-size:2.45rem;line-height:1.02;font-weight:500;letter-spacing:-.045em;margin:18px 0 15px}
+    .contact-main>p{color:rgba(255,255,255,.68);font-size:.9rem;margin:0 0 24px;max-width:500px}
+    .contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .contact-actions .btn{padding-inline:12px}
+    .contact-actions .btn-primary{background:#fff;color:var(--green);box-shadow:none}
+    .contact-actions .btn-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+    .contact-details{display:grid;gap:15px;margin-top:28px;padding-top:23px;border-top:1px solid rgba(255,255,255,.13)}
+    .contact-row{display:flex;align-items:flex-start;gap:11px;font-size:.83rem;color:rgba(255,255,255,.78)}
+    .contact-row svg{width:19px;height:19px;color:#f2d5a0;flex:0 0 auto;margin-top:1px}
+    .map-frame{min-height:330px;background:#dfe5e1}
+    .map-frame iframe{width:100%;height:100%;min-height:330px;border:0;display:block;filter:saturate(.72) contrast(.95)}
+
+    footer{border-top:1px solid var(--line);padding:28px 0 95px;color:var(--muted);font-size:.75rem}
+    .footer-grid{display:grid;gap:13px}
+    .footer-brand{font-family:var(--serif);font-size:1.2rem;color:var(--ink)}
+    .footer-links{display:flex;flex-wrap:wrap;gap:15px}
+
+    .mobile-bar{position:fixed;z-index:60;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border:1px solid rgba(20,33,31,.11);box-shadow:0 16px 38px rgba(11,37,34,.18);border-radius:18px;padding:7px;display:grid;grid-template-columns:1fr 1.2fr;gap:7px}
+    .mobile-bar .btn{border-radius:12px;min-height:46px;padding-inline:10px;font-size:.82rem}
+
+    @media (min-width:640px){
+      .wrap{width:min(100% - 52px,1180px)}
+      .quick-grid{grid-template-columns:repeat(3,1fr)}
+      .quick-item{padding:23px 22px;border-bottom:0;border-right:1px solid rgba(255,255,255,.13)}
+      .quick-item:first-child{padding-left:0}.quick-item:last-child{border-right:0;padding-right:0}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(3,1fr)}
+      .contact-actions{display:flex}
+      .footer-grid{grid-template-columns:1fr auto;align-items:center}
+      .footer-links{justify-content:flex-end}
+    }
+    @media (min-width:900px){
+      .nav{height:82px}
+      .desktop-nav{display:flex;align-items:center;gap:28px;font-size:.82rem;font-weight:750;color:#3c4d4a}
+      .desktop-nav a{position:relative}
+      .desktop-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--sand);transform:scaleX(0);transition:.2s ease}
+      .desktop-nav a:hover::after{transform:scaleX(1)}
+      .header-actions{display:flex;align-items:center;gap:9px}
+      .menu-toggle,.mobile-menu{display:none}
+      .hero{padding-top:74px}
+      .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(330px,.65fr);align-items:start;gap:68px}
+      .hero-copy{padding-top:18px}
+      .hero h1{font-size:5.35rem;margin-top:22px}
+      .hero-intro{font-size:1.08rem}
+      .lead-card{padding:29px;position:relative;z-index:4;margin-bottom:-94px}
+      .hero-media{margin-top:0}
+      .hero-photo{height:465px;border-radius:32px 32px 0 0;object-position:center 52%}
+      .photo-label{left:30px;bottom:28px;padding:15px 18px}
+      section{padding:105px 0}
+      .section-head{flex-direction:row;align-items:end;justify-content:space-between;margin-bottom:42px}
+      .section-head p{padding-bottom:3px}
+      .services-grid{grid-template-columns:repeat(4,1fr);gap:15px}
+      .service{min-height:225px;padding:26px}
+      .service-icon{margin-bottom:45px}
+      .approach-card{grid-template-columns:1.07fr .93fr;align-items:stretch}
+      .approach-image{height:100%;min-height:510px}
+      .approach-copy{padding:60px 58px}
+      .approach-copy h2{font-size:3.4rem}
+      .check-list{gap:18px}
+      .step{padding:28px;min-height:195px}
+      .contact{padding-bottom:105px}
+      .contact-card{display:grid;grid-template-columns:1.05fr .95fr}
+      .contact-main{padding:59px 58px}
+      .contact-main h2{font-size:3.65rem;max-width:560px}
+      .map-frame,.map-frame iframe{min-height:100%}
+      footer{padding-bottom:32px}
+      .mobile-bar{display:none}
+    }
+    @media (min-width:1180px){
+      .hero-grid{gap:84px}
+      .hero h1{font-size:5.8rem}
+      .lead-card{padding:32px}
+    }
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"AccountingService",
+    "name":"RB 92 Administraties",
+    "telephone":"+31624658926",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"Loosduinsekade 284",
+      "postalCode":"2571 CB",
+      "addressLocality":"Den Haag",
+      "addressRegion":"Zuid-Holland",
+      "addressCountry":"NL"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="RB 92 Administraties home">
+        <span class="brand-mark">RB</span>
+        <span class="brand-copy"><strong>RB 92</strong><span>Administraties</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Hoofdnavigatie">
+        <a href="#diensten">Diensten</a>
+        <a href="#werkwijze">Werkwijze</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-light" href="tel:+31624658926" aria-label="Bel RB 92 Administraties">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"/></svg>
+          Bellen
+        </a>
+        <a class="btn btn-primary" href="https://wa.me/31624658926" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.44L3 20.5l1.58-4.75A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.7 7.9c.2-.45.4-.46.7-.47h.6c.18 0 .42.07.53.35l.75 1.8c.08.22.04.41-.1.6l-.55.67c-.13.16-.22.3-.1.52.4.72.92 1.35 1.56 1.87.63.52 1.35.9 2.12 1.14.24.08.38.02.52-.15l.77-.92c.17-.2.35-.24.57-.15l1.72.81c.24.12.4.2.45.33.06.14.06.8-.2 1.31-.26.51-1.5 1-2.07 1.05-.52.05-1.18.07-1.9-.16a11.1 11.1 0 0 1-3.26-1.58c-1.67-1.16-2.75-2.6-3.07-3.04-.31-.44-2.2-2.95-2.2-4.5 0-.78.25-1.37.39-1.57Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobiele navigatie">
+      <a href="#diensten">Diensten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="mobile-actions">
+      <a class="btn btn-light" href="tel:+31624658926">Bel direct</a>
+      <a class="btn btn-primary" href="https://wa.me/31624658926" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Boekhouder in Den Haag</span>
+          <h1 id="hero-title">Rust in je administratie. <em>Ruimte om te ondernemen.</em></h1>
+          <p class="hero-intro">Een heldere boekhouding, praktische ondersteuning en persoonlijk contact wanneer je een vraag hebt.</p>
+          <div class="hero-links">
+            <a class="btn btn-primary" href="tel:+31624658926">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"/></svg>
+              Bel direct
+            </a>
+            <a class="btn btn-light" href="#diensten">Bekijk de diensten</a>
+          </div>
+          <div class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Duidelijke afspraken en korte lijnen.
+          </div>
+        </div>
+
+        <form class="lead-card" id="whatsappForm">
+          <h2>Waar kunnen we mee helpen?</h2>
+          <p>Stel je vraag. Je wordt direct doorgestuurd naar WhatsApp.</p>
+          <div class="field">
+            <label for="name">Naam</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="message">Vraag</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.44L3 20.5l1.58-4.75A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.7 7.9c.2-.45.4-.46.7-.47h.6c.18 0 .42.07.53.35l.75 1.8c.08.22.04.41-.1.6l-.55.67c-.13.16-.22.3-.1.52.4.72.92 1.35 1.56 1.87.63.52 1.35.9 2.12 1.14.24.08.38.02.52-.15l.77-.92c.17-.2.35-.24.57-.15l1.72.81c.24.12.4.2.45.33.06.14.06.8-.2 1.31-.26.51-1.5 1-2.07 1.05-.52.05-1.18.07-1.9-.16a11.1 11.1 0 0 1-3.26-1.58c-1.67-1.16-2.75-2.6-3.07-3.04-.31-.44-2.2-2.95-2.2-4.5 0-.78.25-1.37.39-1.57Z"/></svg>
+            Verstuur via WhatsApp
+          </button>
+          <div class="lead-contact">Liever bellen? <a href="tel:+31624658926">06 24658926</a></div>
+        </form>
+      </div>
+
+      <div class="wrap hero-media">
+        <img class="hero-photo" src="./assets/images/administratie.webp" alt="Administratieve documenten worden zorgvuldig gecontroleerd aan een bureau">
+        <div class="photo-label"><strong>Overzicht begint bij aandacht.</strong><span>Voor je cijfers én voor de vragen erachter.</span></div>
+      </div>
+      <div class="quick-strip">
+        <div class="wrap quick-grid">
+          <div class="quick-item">
+            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+            <div><strong>Complete administratie</strong><span>Grip op inkomsten, uitgaven en verplichtingen.</span></div>
+          </div>
+          <div class="quick-item">
+            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            <div><strong>Belasting & aangiften</strong><span>Ondersteuning bij periodieke en jaarlijkse aangiften.</span></div>
+          </div>
+          <div class="quick-item">
+            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg></span>
+            <div><strong>Duidelijk financieel inzicht</strong><span>Weten waar je staat en wat aandacht nodig heeft.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diensten" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Diensten</span><h2 id="services-title">Administratie zonder onnodige omwegen.</h2></div>
+          <p>Van de dagelijkse verwerking tot aangiften en rapportages: ondersteuning die aansluit op wat je daadwerkelijk nodig hebt.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 2h12l4 4v16H4Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+            <h3>Boekhouding</h3>
+            <p>Een administratie die netjes wordt bijgehouden en overzichtelijk blijft.</p>
+          </article>
+          <article class="service">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4Z"/><path d="M8 2v4M16 2v4M4 9h16M8 13h3M8 17h5"/></svg></span>
+            <h3>Belastingaangiften</h3>
+            <p>Ondersteuning bij onder meer omzetbelasting en inkomstenbelasting.</p>
+          </article>
+          <article class="service">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <h3>Loonadministratie</h3>
+            <p>Verwerking en ondersteuning rondom lonen en personeel.</p>
+          </article>
+          <article class="service">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16v-3M12 16V8M17 16v-6"/></svg></span>
+            <h3>Jaarrekening & rapportage</h3>
+            <p>Een helder beeld van het financiële jaar en de belangrijkste cijfers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="werkwijze" aria-labelledby="approach-title">
+      <div class="wrap approach-card">
+        <img class="approach-image" src="./assets/images/adviesgesprek.webp" alt="Zakelijke bespreking over financiële documenten in een lichte kantoorruimte">
+        <div class="approach-copy">
+          <span class="eyebrow">Persoonlijke aanpak</span>
+          <h2 id="approach-title">Niet alleen cijfers. Vooral duidelijkheid.</h2>
+          <p>Je wilt snel kunnen zien wat er speelt, weten welke stukken nodig zijn en iemand kunnen bereiken wanneer er iets onduidelijk is.</p>
+          <ul class="check-list">
+            <li><span>✓</span><div><strong>Korte lijnen</strong><small>Een vraag hoeft niet ingewikkelder te worden dan nodig.</small></div></li>
+            <li><span>✓</span><div><strong>Praktische uitleg</strong><small>Financiële informatie vertaald naar begrijpelijke keuzes.</small></div></li>
+            <li><span>✓</span><div><strong>Vaste basis</strong><small>Een nette administratie geeft rust en voorkomt verrassingen.</small></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Zo werkt het</span><h2 id="process-title">Eerst weten wat er nodig is.</h2></div>
+          <p>Geen ingewikkeld traject. We beginnen met je situatie en bepalen daarna welke ondersteuning past.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-num">01</span><h3>Neem contact op</h3><p>Bel of stuur een WhatsApp-bericht met je vraag.</p></article>
+          <article class="step"><span class="step-num">02</span><h3>Bespreek je administratie</h3><p>We brengen de werkzaamheden en aandachtspunten in kaart.</p></article>
+          <article class="step"><span class="step-num">03</span><h3>Werk met overzicht</h3><p>Je weet wat wordt opgepakt en waar je financieel staat.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-card">
+        <div class="contact-main">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-title">Een vraag over je administratie?</h2>
+          <p>Neem rechtstreeks contact op met RB 92 Administraties in Den Haag.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/31624658926" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.44L3 20.5l1.58-4.75A8.5 8.5 0 1 1 20.5 11.5Z"/></svg>
+              WhatsApp
+            </a>
+            <a class="btn btn-light" href="tel:+31624658926">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.9Z"/></svg>
+              06 24658926
+            </a>
+          </div>
+          <div class="contact-details">
+            <a class="contact-row" href="https://maps.app.goo.gl/7sumH8eWzn1BGi6n9" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>Loosduinsekade 284<br>2571 CB Den Haag</span>
+            </a>
+            <a class="contact-row" href="tel:+31624658926">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+              <span>06 24658926</span>
+            </a>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe title="Kaart met de locatie van RB 92 Administraties" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Loosduinsekade%20284%2C%202571%20CB%20Den%20Haag&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><div class="footer-brand">RB 92 Administraties</div><div>Boekhouder in Den Haag</div></div>
+      <div class="footer-links"><a href="tel:+31624658926">06 24658926</a><a href="https://maps.app.goo.gl/7sumH8eWzn1BGi6n9" target="_blank" rel="noopener">Route</a><span>© <span id="year"></span> RB 92 Administraties</span></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Snelle contactopties">
+    <a class="btn btn-light" href="tel:+31624658926">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+      Bellen
+    </a>
+    <a class="btn btn-primary" href="https://wa.me/31624658926" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.44L3 20.5l1.58-4.75A8.5 8.5 0 1 1 20.5 11.5Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = () => {
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+    };
+    menuButton.addEventListener('click', () => {
+      const open = !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      mobileMenu.setAttribute('aria-hidden', String(!open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+    document.getElementById('whatsappForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !message) return;
+      const text = `Hallo, mijn naam is ${name}. ${message}`;
+      window.open(`https://wa.me/31624658926?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
