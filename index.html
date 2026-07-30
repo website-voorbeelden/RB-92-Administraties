@@ -1,3 +1,6 @@
+
+
+
 <!doctype html>
 <html lang="nl">
 <head>
@@ -66,8 +69,9 @@
     .hero{padding:54px 0 0}
     .hero-grid{display:grid;gap:28px;position:relative;z-index:3}
     .hero-copy{padding:0 2px}
-    .hero h1{font-family:var(--serif);font-size:clamp(2.75rem,12vw,5.7rem);line-height:.98;letter-spacing:-.055em;margin:19px 0 22px;max-width:860px;font-weight:500}
+    .hero h1{font-family:var(--serif);font-size:clamp(2.45rem,10vw,4.7rem);line-height:1;letter-spacing:-.05em;margin:19px 0 22px;max-width:760px;font-weight:500}
     .hero h1 em{font-weight:400;color:var(--green-2)}
+    .desktop-break{display:none}
     .hero-intro{font-size:1.02rem;color:var(--muted);max-width:610px;margin:0 0 25px}
     .hero-links{display:flex;flex-wrap:wrap;gap:10px}
     .hero-note{display:flex;align-items:center;gap:9px;margin-top:22px;color:var(--muted);font-size:.86rem}
@@ -83,20 +87,11 @@
     .lead-card .btn{width:100%;border-radius:14px;min-height:52px}
     .lead-contact{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:15px;font-size:.79rem;color:var(--muted)}
     .lead-contact a{color:var(--green);font-weight:850}
-    .hero-media{margin-top:-15px;position:relative}
-    .hero-photo{height:340px;width:100%;object-fit:cover;object-position:58% 50%;border-radius:28px 28px 0 0}
+    .hero-media{width:100%;margin-top:-34px;position:relative;z-index:1;overflow:hidden}
+    .hero-photo{height:380px;width:100%;object-fit:cover;object-position:58% 50%;border-radius:0}
     .photo-label{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:16px;padding:13px 15px;box-shadow:0 10px 30px rgba(8,28,26,.12);max-width:250px}
     .photo-label strong{display:block;font-family:var(--serif);font-size:1.03rem;margin-bottom:2px}
     .photo-label span{font-size:.75rem;color:var(--muted)}
-
-    .quick-strip{background:var(--green);color:#fff}
-    .quick-grid{display:grid;grid-template-columns:1fr;gap:0}
-    .quick-item{display:flex;align-items:flex-start;gap:13px;padding:21px 0;border-bottom:1px solid rgba(255,255,255,.13)}
-    .quick-item:last-child{border-bottom:0}
-    .quick-icon{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:0 0 auto;color:#f1d49e}
-    .quick-icon svg{width:20px;height:20px}
-    .quick-item strong{display:block;font-size:.92rem;margin-bottom:3px}
-    .quick-item span{font-size:.78rem;color:rgba(255,255,255,.67)}
 
     section{padding:78px 0}
     .section-head{display:flex;flex-direction:column;gap:12px;margin-bottom:31px}
@@ -156,9 +151,6 @@
 
     @media (min-width:640px){
       .wrap{width:min(100% - 52px,1180px)}
-      .quick-grid{grid-template-columns:repeat(3,1fr)}
-      .quick-item{padding:23px 22px;border-bottom:0;border-right:1px solid rgba(255,255,255,.13)}
-      .quick-item:first-child{padding-left:0}.quick-item:last-child{border-right:0;padding-right:0}
       .services-grid{grid-template-columns:repeat(2,1fr)}
       .steps{grid-template-columns:repeat(3,1fr)}
       .contact-actions{display:flex}
@@ -174,13 +166,14 @@
       .header-actions{display:flex;align-items:center;gap:9px}
       .menu-toggle,.mobile-menu{display:none}
       .hero{padding-top:74px}
-      .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(330px,.65fr);align-items:start;gap:68px}
+      .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(330px,.65fr);align-items:start;gap:clamp(40px,5vw,68px)}
       .hero-copy{padding-top:18px}
-      .hero h1{font-size:5.35rem;margin-top:22px}
+      .hero h1{font-size:clamp(2.85rem,5vw,4.45rem);max-width:760px;margin-top:22px}
+      .desktop-break{display:block}
       .hero-intro{font-size:1.08rem}
-      .lead-card{padding:29px;position:relative;z-index:4;margin-bottom:-94px}
-      .hero-media{margin-top:0}
-      .hero-photo{height:465px;border-radius:32px 32px 0 0;object-position:center 52%}
+      .lead-card{padding:29px;position:relative;z-index:4;margin-bottom:-128px}
+      .hero-media{margin-top:-76px}
+      .hero-photo{height:520px;border-radius:0;object-position:center 52%}
       .photo-label{left:30px;bottom:28px;padding:15px 18px}
       section{padding:105px 0}
       .section-head{flex-direction:row;align-items:end;justify-content:space-between;margin-bottom:42px}
@@ -204,7 +197,7 @@
     }
     @media (min-width:1180px){
       .hero-grid{gap:84px}
-      .hero h1{font-size:5.8rem}
+      .hero h1{font-size:4.75rem;max-width:760px}
       .lead-card{padding:32px}
     }
     @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -271,7 +264,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <span class="eyebrow">Boekhouder in Den Haag</span>
-          <h1 id="hero-title">Rust in je administratie. <em>Ruimte om te ondernemen.</em></h1>
+          <h1 id="hero-title">Rust in je administratie.<br class="desktop-break"> <em>Ruimte om te ondernemen.</em></h1>
           <p class="hero-intro">Een heldere boekhouding, praktische ondersteuning en persoonlijk contact wanneer je een vraag hebt.</p>
           <div class="hero-links">
             <a class="btn btn-primary" href="tel:+31624658926">
@@ -302,25 +295,9 @@
         </form>
       </div>
 
-      <div class="wrap hero-media">
+      <div class="hero-media">
         <img class="hero-photo" src="./assets/images/administratie.webp" alt="Administratieve documenten worden zorgvuldig gecontroleerd aan een bureau">
         <div class="photo-label"><strong>Overzicht begint bij aandacht.</strong><span>Voor je cijfers én voor de vragen erachter.</span></div>
-      </div>
-      <div class="quick-strip">
-        <div class="wrap quick-grid">
-          <div class="quick-item">
-            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-            <div><strong>Complete administratie</strong><span>Grip op inkomsten, uitgaven en verplichtingen.</span></div>
-          </div>
-          <div class="quick-item">
-            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-            <div><strong>Belasting & aangiften</strong><span>Ondersteuning bij periodieke en jaarlijkse aangiften.</span></div>
-          </div>
-          <div class="quick-item">
-            <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg></span>
-            <div><strong>Duidelijk financieel inzicht</strong><span>Weten waar je staat en wat aandacht nodig heeft.</span></div>
-          </div>
-        </div>
       </div>
     </section>
 
